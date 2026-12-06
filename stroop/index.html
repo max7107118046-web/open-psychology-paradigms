@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Standalone Stroop Task (Trial-Level RT & CSV Export) | Open Psychology Paradigms</title>
+<style>
+  :root { font-family: system-ui, sans-serif; color: #1c2b39; background: #f7f6f1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  header { padding: 1rem max(5vw, calc((100vw - 52rem)/2)); border-bottom: 1px solid #cbd1cf; }
+  header a { font-weight: 800; text-decoration: none; color: #175c70; }
+  main { max-width: 52rem; margin: auto; padding: 2rem 1.5rem 4rem; }
+  .task { padding: 1.5rem; margin: 1.5rem 0; background: #fff; border: 1px solid #cbd1cf; border-radius: .75rem; }
+  button, a.cta { display: inline-block; font: inherit; min-height: 44px; padding: .6em 1em; border-radius: .35rem; border: 1px solid #859598; background: #fff; color: #183d4b; font-weight: 650; cursor: pointer; text-decoration: none; }
+  button.primary, a.cta { background: #184e5b; color: #fff; border-color: #184e5b; }
+  #stimulus { text-align: center; font-size: clamp(3rem, 9vw, 4.5rem); font-weight: 800; padding: .6em 0; }
+  #keys { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .5em; border-bottom: 1px solid #cad4d5; }
+</style>
+</head>
+<body>
+<header><a href="https://www.dopsycho.com/">DOPSYCHO</a> · <span>Open Psychology Paradigms — Stroop Task</span></header>
+<main>
+  <h1>Color-Word Stroop Task (6 Demo Trials)</h1>
+  <p>Ignore the word meaning and respond to the <strong>ink color</strong>: press <kbd>F</kbd> (Red), <kbd>J</kbd> (Green), or <kbd>K</kbd> (Blue), or click a button below.</p>
+  <section class="task">
+    <button id="start" class="primary">Start 6 Trials</button>
+    <div id="play" hidden>
+      <p id="progress"></p>
+      <div id="stimulus" tabindex="-1"></div>
+      <div id="keys">
+        <button data-key="f">F · Red</button>
+        <button data-key="j">J · Green</button>
+        <button data-key="k">K · Blue</button>
+      </div>
+    </div>
+    <p id="summary" role="status"></p>
+  </section>
+  <section id="results" hidden>
+    <h2>Trial-Level Data</h2>
+    <table><thead><tr><th>Trial</th><th>Word</th><th>Ink</th><th>Condition</th><th>Expected</th><th>Response</th><th>Correct</th><th>RT (ms)</th></tr></thead><tbody></tbody></table>
+    <button id="download">Download CSV</button>
+    <a class="cta" href="https://www.dopsycho.com/examples/stroop/">Customize & Host Online (No JATOS) →</a>
+  </section>
+</main>
+<script>
+'use strict';
+const colors = [
+  { name: 'red', key: 'f', ink: '#b12d2d' },
+  { name: 'green', key: 'j', ink: '#20713a' },
+  { name: 'blue', key: 'k', ink: '#245ac4' }
+];
+const fields = ['trial', 'word', 'ink_color', 'condition', 'expected_key', 'response', 'correct', 'rt_ms'];
+let trials = [], rows = [], onset = null, running = false;
+const el = id => document.getElementById(id);
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr;
+}
+function draw() {
+  const t = trials[rows.length];
+  el('progress').textContent = `Trial ${rows.length + 1} of ${trials.length}`;
+  el('stimulus').textContent = t.word.toUpperCase();
+  el('stimulus').style.color = t.ink.ink;
+  onset = null;
+  requestAnimationFrame(ts => { onset = ts; });
+}
+function respond(key) {
+  if (!running || onset === null) return;
+  const rt = Math.max(0, Math.round(performance.now() - onset));
+  onset = null;
+  const t = trials[rows.length];
+  rows.push({ trial: rows.length + 1, word: t.word, ink_color: t.ink.name, condition: t.word === t.ink.name ? 'congruent' : 'incongruent', expected_key: t.ink.key, response: key, correct: Number(key === t.ink.key), rt_ms: rt });
+  if (rows.length < trials.length) draw();
+  else {
+    running = false; el('play').hidden = true; el('results').hidden = false;
+    const tb = document.querySelector('tbody'); tb.replaceChildren();
+    for (const r of rows) { const tr = tb.insertRow(); for (const f of fields) tr.insertCell().textContent = r[f]; }
+    el('summary').textContent = `${rows.filter(r => r.correct).length} / ${trials.length} correct.`;
+    el('start').hidden = false; el('start').textContent = 'Run Again';
+  }
+}
+el('start').onclick = () => {
+  trials = shuffle(colors.flatMap((ink, i) => [{ word: ink.name, ink }, { word: colors[(i + 1) % colors.length].name, ink }]));
+  rows = []; running = true; el('start').hidden = true; el('results').hidden = true; el('play').hidden = false; draw();
+};
+for (const b of el('keys').querySelectorAll('button')) b.onclick = () => respond(b.dataset.key);
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (running && !e.repeat && !e.ctrlKey && !e.metaKey && colors.some(c => c.key === k)) { e.preventDefault(); respond(k); }
+});
+el('download').onclick = () => {
+  const csv = [fields.join(','), ...rows.map(r => fields.map(f => r[f]).join(','))].join('\r\n') + '\r\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'stroop-trials.csv'; a.click();
+};
+</script>
+</body>
+</html>
