@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>2-Back Working Memory Task (Offline Browser Template) | Open Psychology Paradigms</title>
+  <link rel="stylesheet" href="../stroop/stroop.css">
+  <script defer src="./2-back.js"></script>
+</head>
+<body>
+  <header><a href="../">Open Psychology Paradigms</a> <span>/ 2-Back</span></header>
+  <main>
+    <h1>2-Back Working Memory Task</h1>
+    <p class="lead">Decide whether the current letter matches the letter shown <strong>2 trials ago</strong>. Press <kbd>J</kbd> for <strong>Match (2-back)</strong> and <kbd>F</kbd> for <strong>Non-match</strong>.</p>
+
+    <section class="task" aria-labelledby="task-title">
+      <h2 id="task-title">Run 12-letter sequence (2 lead-in + 10 scored trials)</h2>
+      <p>The first two lead-in trials are logged as non-target lead-in rows in the CSV so analysis scripts can exclude them cleanly when computing <em>d'</em> or hit minus false-alarm rate.</p>
+      <button id="start" class="primary">Start 12 trials</button>
+      <div id="play" hidden>
+        <p id="progress"></p>
+        <div id="stimulus" tabindex="-1" aria-live="polite"></div>
+        <div id="keys">
+          <button type="button" data-key="f">F · Non-match</button>
+          <button type="button" data-key="j">J · Match (2-back)</button>
+        </div>
+      </div>
+      <p id="summary" role="status"></p>
+    </section>
+
+    <section id="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Trial-level data</h2>
+      <div class="scroll" role="region" aria-label="2-Back trial results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>trial</th><th>letter</th><th>n_lag</th><th>is_target</th><th>response</th><th>outcome</th><th>rt</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="download" class="primary">Download CSV</button>
+    </section>
+  </main>
+</body>
+</html>
