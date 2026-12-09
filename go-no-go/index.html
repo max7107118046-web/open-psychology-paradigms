@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Go/No-Go Task (Offline Browser Template) | Open Psychology Paradigms</title>
+  <link rel="stylesheet" href="../stroop/stroop.css">
+  <script defer src="./go-no-go.js"></script>
+</head>
+<body>
+  <header><a href="../">Open Psychology Paradigms</a> <span>/ Go/No-Go</span></header>
+  <main>
+    <h1>Go / No-Go Inhibition Task</h1>
+    <p class="lead">Press <kbd>Space</kbd> (or click <strong>GO</strong>) as fast as possible when you see <strong style="color:#20713a">CIRCLE (GO)</strong>. <strong>Do not respond</strong> when you see <strong style="color:#b12d2d">X (STOP)</strong>.</p>
+
+    <section class="task" aria-labelledby="task-title">
+      <h2 id="task-title">Run 15-trial sample block (80% Go / 20% No-Go)</h2>
+      <p>Correct No-Go withhold trials record <code>responded = 0</code> and leave <code>rt</code> empty rather than inserting artificial zeros.</p>
+      <button id="start" class="primary">Start 15 trials</button>
+      <div id="play" hidden>
+        <p id="progress"></p>
+        <div id="stimulus" tabindex="-1" aria-live="polite"></div>
+        <div id="keys">
+          <button type="button" id="go-btn">Space · GO</button>
+        </div>
+      </div>
+      <p id="summary" role="status"></p>
+    </section>
+
+    <section id="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Trial-level data</h2>
+      <div class="scroll" role="region" aria-label="Go/No-Go trial results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>trial</th><th>stimulus</th><th>trial_type</th><th>responded</th><th>outcome</th><th>rt</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="download" class="primary">Download CSV</button>
+    </section>
+  </main>
+</body>
+</html>
