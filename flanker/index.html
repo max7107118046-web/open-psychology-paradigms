@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eriksen Flanker Task (Offline Browser Template) | Open Psychology Paradigms</title>
+  <link rel="stylesheet" href="../stroop/stroop.css">
+  <script defer src="./flanker.js"></script>
+</head>
+<body>
+  <header><a href="../">Open Psychology Paradigms</a> <span>/ Eriksen Flanker</span></header>
+  <main>
+    <h1>Eriksen Flanker Task</h1>
+    <p class="lead">Respond to the <strong>center arrow only</strong> and ignore the flanking arrows. Press <kbd>F</kbd> when the center arrow points left (<code>&lt;</code>) and <kbd>J</kbd> when it points right (<code>&gt;</code>).</p>
+
+    <section class="task" aria-labelledby="task-title">
+      <h2 id="task-title">Run 12-trial sample block</h2>
+      <p>Trial types: congruent (<code>&lt;&lt;&lt;&lt;&lt;</code>), incongruent (<code>&gt;&gt;&lt;&gt;&gt;</code>), and neutral (<code>--&lt;--</code>). Fixation: 400 ms; response deadline: 1500 ms.</p>
+      <button id="start" class="primary">Start 12 trials</button>
+      <div id="play" hidden>
+        <p id="progress"></p>
+        <div id="stimulus" tabindex="-1" aria-live="polite"></div>
+        <div id="keys">
+          <button type="button" data-key="f">F · Left (&lt;)</button>
+          <button type="button" data-key="j">J · Right (&gt;)</button>
+        </div>
+      </div>
+      <p id="summary" role="status"></p>
+    </section>
+
+    <section id="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title" tabindex="-1">Trial-level data</h2>
+      <div class="scroll" role="region" aria-label="Flanker trial results" tabindex="0">
+        <table>
+          <thead>
+            <tr>
+              <th>trial</th><th>stimulus_array</th><th>target_dir</th><th>congruency</th><th>response</th><th>correct</th><th>rt</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button id="download" class="primary">Download CSV</button>
+    </section>
+  </main>
+</body>
+</html>
