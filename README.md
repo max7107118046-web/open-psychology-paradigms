@@ -62,12 +62,21 @@ We maintain **[DOPSYCHO](https://www.dopsycho.com/)**, a free browser workbench 
 - **Automated Pre-Launch Pilot QA**: Headless browser agents run through every branch and key listener before you pay Prolific or SONA participants, flagging missing CSV columns or stuck screens.
 - **Reproducible Open Science & Zero Lock-In**: Export offline runnable `.zip` packages, PsychoPy Builder (`.psyexp`) files, IRB protocol summary PDFs, transparent response-quality flags (speeding, straight-lining, duplicate browser sessions, `late_after_timeout`), and browser-side assumption-checked statistical diagnostics (Shapiro/Jarque-Bera + Levene/Brown-Forsythe checked first—never p-hacking) with reproducible R and Python scripts.
 
-### Useful No-Login Resources
+### Useful No-Login Resources & Live Browser Demos
 
-- **Playable Builder Sandbox & CSV Variable Inspector**: [https://www.dopsycho.com/tools/ai-psychology-experiment-builder](https://www.dopsycho.com/tools/ai-psychology-experiment-builder)
-- **Interactive Academy & Paper Replication Blueprints**: [https://www.dopsycho.com/learn](https://www.dopsycho.com/learn)
-- **Guide — Host jsPsych Online Without Maintaining a JATOS Server**: [https://www.dopsycho.com/guides/host-jspsych-online-without-jatos](https://www.dopsycho.com/guides/host-jspsych-online-without-jatos)
-- **Platform Comparison (Pavlovia, Gorilla, Qualtrics/JATOS, PsychoPy, jsPsych, DOPSYCHO)**: [https://www.dopsycho.com/comparisons/pavlovia-gorilla-cognition-run-alternatives](https://www.dopsycho.com/comparisons/pavlovia-gorilla-cognition-run-alternatives)
+All interactive tools below run directly in the browser without login and export trial-level or diagnostic CSV files.
+
+- **Browser Reaction-Time Timing Benchmark (1,200 Measured Chromium Trials + Raw CSV)**: [https://www.dopsycho.com/benchmarks/browser-reaction-time-timing-2026](https://www.dopsycho.com/benchmarks/browser-reaction-time-timing-2026?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=rt_benchmark)
+- **Free Tools Directory**: [https://www.dopsycho.com/tools](https://www.dopsycho.com/tools?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=tools_hub)
+- **Live Stroop Test Demo (12 trials, CSV export)**: [https://www.dopsycho.com/demos/stroop-test-online](https://www.dopsycho.com/demos/stroop-test-online?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=demo_stroop)
+- **Live 2-Back Working Memory Demo (16 trials, d' & CSV)**: [https://www.dopsycho.com/demos/n-back-working-memory-test](https://www.dopsycho.com/demos/n-back-working-memory-test?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=demo_nback)
+- **Live Millisecond Reaction-Time Test (5 trials, CSV)**: [https://www.dopsycho.com/demos/reaction-time-test](https://www.dopsycho.com/demos/reaction-time-test?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=demo_rt)
+- **Sample Size & Statistical Power Calculator (t-test, ANOVA, r)**: [https://www.dopsycho.com/calculators/sample-size-power-calculator](https://www.dopsycho.com/calculators/sample-size-power-calculator?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=calc_power)
+- **Cronbach's Alpha Reliability Calculator (CSV paste, reverse-scoring)**: [https://www.dopsycho.com/calculators/cronbach-alpha-calculator](https://www.dopsycho.com/calculators/cronbach-alpha-calculator?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=calc_alpha)
+- **Playable Builder Sandbox & CSV Variable Inspector**: [https://www.dopsycho.com/tools/ai-psychology-experiment-builder](https://www.dopsycho.com/tools/ai-psychology-experiment-builder?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=builder_sandbox)
+- **Interactive Academy & Paper Replication Blueprints**: [https://www.dopsycho.com/learn](https://www.dopsycho.com/learn?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=learn_hub)
+- **Guide — Host jsPsych Online Without Maintaining a JATOS Server**: [https://www.dopsycho.com/guides/host-jspsych-online-without-jatos](https://www.dopsycho.com/guides/host-jspsych-online-without-jatos?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=guide_jatos)
+- **Platform Comparison (Pavlovia, Gorilla, Qualtrics/JATOS, PsychoPy, jsPsych, DOPSYCHO)**: [https://www.dopsycho.com/comparisons/pavlovia-gorilla-cognition-run-alternatives](https://www.dopsycho.com/comparisons/pavlovia-gorilla-cognition-run-alternatives?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=compare_platforms)
 
 ---
 
