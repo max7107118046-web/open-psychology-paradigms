@@ -64,8 +64,10 @@ We maintain **[DOPSYCHO](https://www.dopsycho.com/)**, a free browser workbench 
 
 ### Useful No-Login Resources & Live Browser Demos
 
-All interactive tools below run directly in the browser without login and export trial-level or diagnostic CSV files.
+All interactive tools below run directly in the browser without login and export trial-level, platform-import, or diagnostic files locally without uploading item text.
 
+- **Text & CSV to Qualtrics TXT / SurveyJS JSON Converter (+ deterministic `scoring-map.csv`, zero upload)**: [https://www.dopsycho.com/tools/survey-platform-exporter](https://www.dopsycho.com/tools/survey-platform-exporter?utm_source=github&utm_medium=readme&utm_campaign=r1_20261223_18&utm_content=survey_exporter)
+- **Guide — Cross-Platform Psychology Survey & Experiment Export Boundaries (Qualtrics, JATOS, PsychoPy, Naodao, Credamo)**: [https://www.dopsycho.com/guides/export-psychology-experiments-qualtrics-jatos-psychopy-naodao](https://www.dopsycho.com/guides/export-psychology-experiments-qualtrics-jatos-psychopy-naodao?utm_source=github&utm_medium=readme&utm_campaign=r1_20261223_18&utm_content=export_guide)
 - **Browser Reaction-Time Timing Benchmark (1,200 Measured Chromium Trials + Raw CSV)**: [https://www.dopsycho.com/benchmarks/browser-reaction-time-timing-2026](https://www.dopsycho.com/benchmarks/browser-reaction-time-timing-2026?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=rt_benchmark)
 - **Free Tools Directory**: [https://www.dopsycho.com/tools](https://www.dopsycho.com/tools?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=tools_hub)
 - **Live Stroop Test Demo (12 trials, CSV export)**: [https://www.dopsycho.com/demos/stroop-test-online](https://www.dopsycho.com/demos/stroop-test-online?utm_source=github&utm_medium=readme&utm_campaign=growth_20261220&utm_content=demo_stroop)
